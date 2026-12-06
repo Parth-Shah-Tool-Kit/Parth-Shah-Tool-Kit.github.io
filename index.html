@@ -19,6 +19,8 @@
   --graphite:#566275;
   --rule:#C5CED8;
   --signal:#FF5B1F;
+  --grid:rgba(20,33,58,.09);
+  --grid-fine:rgba(20,33,58,.04);
   --max:1200px;
   --gutter:clamp(1.25rem,4vw,3rem);
 }
@@ -51,13 +53,19 @@ p{margin:0 0 1em;max-width:66ch}
 .nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:3.5rem}
 .nav .mark{font-stretch:125%;font-weight:800;text-decoration:none;font-size:1.05rem}
-.nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;font-size:.95rem}
+.nav ul{display:flex;gap:1.15rem;list-style:none;margin:0;padding:0;font-size:.95rem}
 .nav ul a{text-decoration:none}
 .nav ul a:hover{text-decoration:underline;text-decoration-color:var(--signal)}
 @media (max-width:760px){.nav ul{display:none}}
 
 /* hero */
-.hero{padding:clamp(3rem,8vw,6.5rem) 0 clamp(2.5rem,5vw,4rem)}
+.hero{position:relative;padding:clamp(3rem,8vw,6.5rem) 0 clamp(2.5rem,5vw,4rem);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+    linear-gradient(var(--grid-fine) 1px,transparent 1px),linear-gradient(90deg,var(--grid-fine) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%)}
+.hero h1 .dot{color:var(--signal)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(2rem,5vw,4rem);align-items:end}
 .hero h1{font-size:clamp(3.6rem,11vw,9.5rem)}
 .hero .lead{margin-top:1.6rem}
@@ -105,10 +113,12 @@ p{margin:0 0 1em;max-width:66ch}
   .bom tbody tr:nth-child(4){animation-delay:.45s}
   .bom tbody tr:nth-child(5){animation-delay:.55s}
   .bom tbody tr:nth-child(6){animation-delay:.65s}
+  .bom tbody tr:nth-child(7){animation-delay:.75s}
   @keyframes row{to{opacity:1;transform:none}}
 }
 
 /* sections */
+.section.alt{background:var(--sheet)}
 .section{padding:clamp(4rem,9vw,7rem) 0;border-top:1px solid var(--rule)}
 .section-intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(1.5rem,4vw,4rem);margin-bottom:clamp(2rem,4vw,3rem)}
 .section-intro p{margin:0}
@@ -140,6 +150,38 @@ p{margin:0 0 1em;max-width:66ch}
 .spec dd{margin:0;color:var(--graphite);font-size:.98rem}
 @media (max-width:860px){.vulcan-grid{grid-template-columns:1fr}}
 
+/* iroc */
+.iroc-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.iroc-photos{display:grid;grid-template-columns:2fr 1fr;gap:.75rem}
+.iroc-photos img{width:100%;height:100%;object-fit:cover}
+.iroc-photos .big{grid-column:1/-1;aspect-ratio:4/3}
+.iroc-photos .tall{aspect-ratio:3/4}
+.iroc-photos .side{aspect-ratio:auto}
+.stats{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink);margin:0 0 1.5rem}
+.stats div{padding:1rem 1rem 1rem 0;border-bottom:1px solid var(--rule)}
+.stats dt{font-stretch:125%;font-weight:800;font-size:clamp(2rem,4vw,2.8rem);line-height:1;color:var(--signal)}
+.stats dd{margin:.35rem 0 0;font-size:.95rem;color:var(--graphite)}
+@media (max-width:860px){.iroc-grid{grid-template-columns:1fr}}
+
+/* motion reel */
+.motion{background:var(--ink);color:#E9EEF4;border-top:0;position:relative;isolation:isolate;overflow:hidden}
+.motion::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px}
+.motion .lead{color:#C9D2DE}
+.reel{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:clamp(.75rem,1.6vw,1.25rem);align-items:start}
+.clip{margin:0}
+.clip .frame{position:relative;height:clamp(420px,46vw,600px);background:#0B1426;border:1px solid #33415C;overflow:hidden}
+.clip video{width:100%;height:100%;object-fit:cover;display:block}
+.clip .tag{position:absolute;left:.75rem;top:.75rem;background:var(--signal);color:#fff;font-weight:700;font-size:.8rem;padding:.25rem .55rem;letter-spacing:.01em}
+.clip figcaption{padding-top:.9rem}
+.clip h3{color:#fff;margin-bottom:.3rem}
+.clip p{font-size:.95rem;color:#A9B5C6;margin:0}
+.motion .note{margin-top:2rem;font-size:.85rem;color:#7F8CA0}
+.reel.second{margin-top:clamp(2rem,4vw,3rem);grid-template-columns:repeat(4,minmax(0,1fr))}
+.reel.second .clip .frame,.reel.third .clip .frame{height:clamp(340px,34vw,460px)}
+.reel.third{margin-top:clamp(2rem,4vw,3rem)}
+@media (max-width:860px){.reel,.reel.second{grid-template-columns:1fr 1fr}.reel.second .clip .frame,.reel.third .clip .frame{height:auto}.clip.wide{grid-column:1/-1;order:-1}.clip .frame{height:auto;aspect-ratio:9/14}.clip.wide .frame{aspect-ratio:16/9}}
+@media (max-width:520px){.reel{grid-template-columns:1fr}.clip .frame{aspect-ratio:4/5}}
+
 /* club */
 .tier{margin-top:clamp(2.5rem,5vw,3.5rem)}
 .tier-head{display:flex;align-items:baseline;gap:1rem;border-bottom:2px solid var(--ink);padding-bottom:.5rem;margin-bottom:1.25rem}
@@ -150,6 +192,8 @@ p{margin:0 0 1em;max-width:66ch}
 .tiles.md{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tiles.sm{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 1.25rem}
 .tile{margin:0}
+.tile img{transition:filter .25s ease}
+.tile:hover img{filter:saturate(1.15) contrast(1.05)}
 .tile img{width:100%;object-fit:cover;background:var(--sheet)}
 .tiles.lg .tile img{aspect-ratio:4/3}
 .tiles.md .tile img{aspect-ratio:16/10}
@@ -175,15 +219,19 @@ p{margin:0 0 1em;max-width:66ch}
 @media (max-width:900px){.timeline>li{grid-template-columns:1fr;gap:.4rem}.timeline img{max-width:360px}}
 
 /* events and video embeds */
-.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,3vw,2.5rem)}
+.events{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3vw,2.5rem)}
 .event{margin:0}
 .event img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sheet);border:1px solid var(--rule)}
 .event figcaption{padding-top:.8rem}
 .event figcaption .where{display:block;color:var(--graphite);font-size:.95rem;margin-bottom:.35rem}
 .event figcaption p{font-size:.96rem;color:var(--graphite);margin:0}
 .watch{margin-top:clamp(2.5rem,5vw,3.5rem);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
-.watch .frame{max-width:520px;width:100%;border:1px solid var(--rule);background:#fff}
-.watch iframe{display:block;width:100%;height:640px;border:0}
+.watch .frame{max-width:520px;width:100%;border:2px solid var(--ink);background:#fff;box-shadow:10px 10px 0 var(--signal)}
+.watch .frame.vid{max-width:340px;background:#000}
+.watch .frame.vid video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+.watch iframe{display:block;width:100%;height:600px;border:0}
+.credit{font-size:.88rem;color:var(--graphite)}
+@media (max-width:980px){.events{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){.events,.watch{grid-template-columns:1fr}.watch iframe{height:560px}}
 
 /* builds */
@@ -192,7 +240,7 @@ p{margin:0 0 1em;max-width:66ch}
 .build .thumb{aspect-ratio:1/1;background:var(--sheet);border:1px solid var(--rule);overflow:hidden}
 .build .thumb img{width:100%;height:100%;object-fit:cover}
 .build .thumb.contain img{object-fit:contain;background:#fff}
-.build .thumb.blank{display:grid;place-items:center;font-stretch:125%;font-weight:800;font-size:1.6rem;color:var(--rule)}
+.build .thumb.blank{display:grid;place-items:center;font-stretch:125%;font-weight:800;font-size:1.6rem;color:var(--signal);background-color:#fff;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:15px 15px}
 .build p{font-size:.96rem;color:var(--graphite);margin:0}
 .build .status{display:inline-block;font-size:.8rem;font-weight:600;color:var(--signal);margin-left:.4rem}
 .build .thumb.toolpath{background:#fff}.build .thumb.toolpath svg{width:100%;height:100%;display:block}
@@ -240,6 +288,8 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
     <ul>
       <li><a href="#vendit">Vendit</a></li>
       <li><a href="#vulcan">Vulcan</a></li>
+      <li><a href="#iroc">ISRO rover</a></li>
+      <li><a href="#motion">In motion</a></li>
       <li><a href="#club">Robotics club</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#events">Events</a></li>
@@ -254,7 +304,7 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <h1 class="display">Parth<br>Shah</h1>
+        <h1 class="display">Parth<br>Shah<span class="dot" aria-hidden="true">.</span></h1>
         <p class="lead">I build robots end to end: the mechanism, the electronics, the firmware, and lately the company around them.</p>
         <dl class="facts">
           <div><dt>Now</dt><dd>Founder, Vendit</dd></div>
@@ -278,6 +328,7 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
         <tbody>
           <tr><td class="qty">1</td><td class="part">Robot that brews fresh chai</td><td class="note">Vendit, my startup. Founded 2025, building the MVP with a small team.</td></tr>
           <tr><td class="qty">1</td><td class="part">Humanoid robot head</td><td class="note">Vulcan. Started it and led it for two years at BITS Goa.</td></tr>
+          <tr><td class="qty">1</td><td class="part">Autonomous rover for ISRO</td><td class="note">ISRO Robotics Challenge 2024. Team lead, semi-finalist, top 20.</td></tr>
           <tr><td class="qty">15</td><td class="part">Club robots started, revived or co-built</td><td class="note">Electronics and Robotics Club, BITS Goa. Chief, 2024–25.</td></tr>
           <tr><td class="qty">3</td><td class="part">Industry and research roles</td><td class="note">Peppermint Robotics, PNT Robotics, SenseLab.</td></tr>
           <tr><td class="qty">32</td><td class="part">Videos on YouTube</td><td class="note">TOOL KIT channel, 70,000+ views, started in school.</td></tr>
@@ -338,10 +389,106 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
     <div class="watch">
       <div>
         <h3>Watch Vulcan run</h3>
-        <p class="muted">Vulcan tracking a face, holding eye contact and talking back, all in real time.</p>
-        <p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7301525447018786816/">Open the video on LinkedIn</a></p>
+        <p class="muted">Vulcan blinking, moving its eyes and mouth, and the team that built it. Tap the video for sound.</p>
+        <p class="credit">Video credit: <a href="https://www.linkedin.com/feed/update/urn:li:activity:7301525447018786816/">BITS Pilani, K K Birla Goa Campus</a>.</p>
       </div>
-      <div class="frame"><iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7301525447018786816" title="Video of Vulcan, the humanoid robot head, on LinkedIn" loading="lazy" allowfullscreen></iframe></div>
+      <div class="frame vid"><video class="auto" src="assets/video/vulcan.mp4" poster="assets/img/vulcan-poster.jpg" muted loop playsinline controls preload="none" aria-label="BITS Pilani video about Vulcan, the humanoid robot head"></video></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="iroc" aria-labelledby="iroc-title">
+  <div class="wrap">
+    <div class="section-intro">
+      <div>
+        <span class="role">Team lead, Team Moonshot. ISRO Robotics Challenge 2024.</span>
+        <h2 id="iroc-title">A rover for ISRO, from scratch to self-driving in five months</h2>
+      </div>
+      <p class="lead">ISRO invited student teams to build a space rover for IRoC-U 2024. Starting in January, I led our team from a blank sheet to a rover that mapped its surroundings, found a payload, picked it up with its own arm and delivered it, fully on its own. Chassis, electronics and software were all built by us.</p>
+    </div>
+    <div class="iroc-grid">
+      <div class="iroc-photos">
+        <img class="big" src="assets/img/iroc-team.jpg" alt="Team Moonshot with our rover" loading="lazy">
+        <img class="side" src="assets/img/iroc-team-2.jpg" alt="The team presenting the rover" loading="lazy">
+        <img class="tall" src="assets/img/iroc-rover.jpg" alt="Close-up of the six-wheeled rover at night" loading="lazy">
+      </div>
+      <div>
+        <dl class="stats">
+          <div><dt>5</dt><dd>months from first sketch to a fully autonomous rover</dd></div>
+          <div><dt>Top 20</dt><dd>teams in the challenge. We reached the semi-finals</dd></div>
+        </dl>
+        <dl class="spec" style="margin-top:0">
+          <div><dt>My role</dt><dd>Team lead. I planned the build, split the work across mechanical, electronics and software, and kept a five-month schedule on track.</dd></div>
+          <div><dt>Mechanics</dt><dd>Six-wheel drive on an aluminium T-slot frame with suspension and electronic differential steering, rolling on our own 3D-printed wheels: a PLA core with a soft TPU tread. Two 3S LiPo packs give about two hours of runtime.</dd></div>
+          <div><dt>Autonomy</dt><dd>A Jetson AGX Orin running ROS Noetic. RealSense depth and tracking cameras feed RTAB-Map SLAM, move_base plans around obstacles and craters, and frontier-based exploration lets it map unknown ground with no one driving.</dd></div>
+          <div><dt>Robotic arm</dt><dd>A two-link arm with a rotating gripper. OpenCV spots the payload and the drop zone, inverse kinematics works out the joint angles, and a PI loop on magnetic encoders holds them. It picks the payload up, stows it, drives on and drops it in the container.</dd></div>
+          <div><dt>Challenge</dt><dd>IRoC-U 2024, run by ISRO's U R Rao Satellite Centre, with the tagline "Let's build a space robot".</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section motion" id="motion" aria-labelledby="motion-title">
+  <div class="wrap">
+    <div class="section-intro">
+      <h2 id="motion-title">Robots in motion</h2>
+      <p class="lead">Builds doing what they were made for: playing, fighting, walking and performing.</p>
+    </div>
+    <div class="reel">
+      <figure class="clip">
+        <div class="frame">
+          <video src="assets/video/foosball.mp4" poster="assets/img/foosball-poster.jpg" muted loop playsinline preload="none" aria-label="Students playing against the automated foosball table"></video>
+          <span class="tag">Lead</span>
+        </div>
+        <figcaption><h3>Automated foosball</h3><p>One side of the table is played by the machine: stepper motors slide and spin every rod, and anyone can walk up and take it on.</p></figcaption>
+      </figure>
+      <figure class="clip wide">
+        <div class="frame">
+          <video src="assets/video/robowars.mp4" poster="assets/img/robowars-poster.jpg" muted loop playsinline preload="none" aria-label="Our combat robot fighting in the robo wars arena"></video>
+          <span class="tag">Driver and electronics lead</span>
+        </div>
+        <figcaption><h3>Robo wars</h3><p>A combat robot built for the arena. I led its electronics, from the drive system to the radio controls, and drove it in the fights.</p></figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="frame">
+          <video src="assets/video/quadruped.mp4" poster="assets/img/quadruped-poster.jpg" muted loop playsinline preload="none" aria-label="Testing the quadruped robot's legs in the lab"></video>
+          <span class="tag">Co-lead</span>
+        </div>
+        <figcaption><h3>Quadruped</h3><p>A four-legged robot with 3-DoF legs, built to survey rough sites. Here, testing the legs in the lab.</p></figcaption>
+      </figure>
+    </div>
+    <div class="reel second">
+      <figure class="clip">
+        <div class="frame"><video src="assets/video/orchestra.mp4" poster="assets/img/orchestra-poster.jpg" muted loop playsinline preload="none" aria-label="Servos playing the automated orchestra's keyboard"></video><span class="tag">Started and led</span></div>
+        <figcaption><h3>Automated Orchestra</h3><p>Servo fingers play the keys on their own.</p></figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="frame"><video src="assets/video/air-hockey.mp4" poster="assets/img/air-hockey-poster.jpg" muted loop playsinline preload="none" aria-label="The air hockey robot defending its goal"></video><span class="tag">Co-built</span></div>
+        <figcaption><h3>Air Hockey</h3><p>A stepper gantry and a camera defend the goal.</p></figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="frame"><video src="assets/video/led-matrix.mp4" poster="assets/img/led-matrix-poster.jpg" muted loop playsinline preload="none" aria-label="Snake being played on the LED matrix wall"></video><span class="tag">Started and led</span></div>
+        <figcaption><h3>LED Matrix</h3><p>Snake on sixty metres of LEDs, at a campus fest.</p></figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="frame"><video src="assets/video/spiderbot.mp4" poster="assets/img/spiderbot-poster.jpg" muted loop playsinline preload="none" aria-label="SpiderBot walking outdoors"></video><span class="tag">Co-built</span></div>
+        <figcaption><h3>SpiderBot</h3><p>A hexapod walking on rough ground.</p></figcaption>
+      </figure>
+    </div>
+    <div class="reel third">
+      <figure class="clip">
+        <div class="frame"><video src="assets/video/tars.mp4" poster="assets/img/tars-poster.jpg" muted loop playsinline preload="none" aria-label="The TARS robot replica with its screen lit"></video><span class="tag">Major contributor</span></div>
+        <figcaption><h3>TARS</h3><p>The robot from Interstellar, built and assembled from an open-source design.</p></figcaption>
+      </figure>
+      <figure class="clip wide">
+        <div class="frame"><video src="assets/video/cubli.mp4" poster="assets/img/cubli-poster.jpg" muted loop playsinline preload="none" aria-label="The Cubli reaction wheel balancing on its edge"></video><span class="tag">Major contributor</span></div>
+        <figcaption><h3>Cubli</h3><p>A self-balancing cube, driven by BLDC reaction wheels under field-oriented control. Here, one wheel balancing on its edge. The glove is for catching it.</p></figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="frame"><video src="assets/video/led-cube.mp4" poster="assets/img/led-cube-poster.jpg" muted loop playsinline preload="none" aria-label="A blue LED cube running an animation"></video><span class="tag">Solo build</span></div>
+        <figcaption><h3>LED cube</h3><p>Built alone, end to end: a cube of LEDs driven through shift registers.</p></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -374,7 +521,7 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
     </div>
 
     <div class="tier">
-      <div class="tier-head"><h3>Co-led or major contributor</h3><span>9</span></div>
+      <div class="tier-head"><h3>Co-led or major contributor</h3><span>8, plus the quadruped above</span></div>
       <div class="tiles sm">
         <figure class="tile"><img src="assets/img/erc-arm.jpg" alt="3-DoF robotic arm" loading="lazy"><figcaption><h4>Robotic Arm</h4><p>From a custom 3-DoF arm with forward and inverse kinematics to 6-DoF manipulators.</p></figcaption></figure>
         <figure class="tile"><img src="assets/img/erc-cubli.jpg" alt="Cubli self-balancing cube" loading="lazy"><figcaption><h4>Cubli</h4><p>A cube that balances on its edge and corner using reaction wheels.</p></figcaption></figure>
@@ -382,16 +529,23 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
         <figure class="tile"><img src="assets/img/erc-trotbot.jpg" alt="Trotbot omnidirectional robot" loading="lazy"><figcaption><h4>Trotbot</h4><p>An omnidirectional robot that navigates indoors on its own to deliver packages.</p></figcaption></figure>
         <figure class="tile"><img src="assets/img/erc-air-hockey.jpg" alt="Autonomous air hockey table" loading="lazy"><figcaption><h4>Air Hockey</h4><p>A stepper gantry and one camera, playing with imitation learning, RL or a physics model.</p></figcaption></figure>
         <figure class="tile"><img src="assets/img/erc-snakebot.jpg" alt="Modular snake robot segments" loading="lazy"><figcaption><h4>SnakeBot</h4><p>A wheel-less modular snake, each segment with its own control and power.</p></figcaption></figure>
-        <figure class="tile"><img src="assets/img/erc-quadruped.jpg" alt="Quadruped robot legs" loading="lazy"><figcaption><h4>Quadruped</h4><p>A four-legged robot with 3-DoF legs, built for surveying rough sites.</p></figcaption></figure>
         <figure class="tile"><img src="assets/img/erc-spiderbot.jpg" alt="Hexapod spider robot" loading="lazy"><figcaption><h4>SpiderBot</h4><p>A hexapod for walking over mixed terrain.</p></figcaption></figure>
         <figure class="tile"><img src="assets/img/erc-drone.jpg" alt="Quadcopter drone" loading="lazy"><figcaption><h4>Drone Automation</h4><p>An autonomous drone built to catch a moving target like a tennis ball.</p></figcaption></figure>
+      </div>
+    </div>
+    <div class="tier">
+      <div class="tier-head"><h3>Running the club</h3><span>Chief, 2024–25</span></div>
+      <div class="tiles lg">
+        <figure class="tile"><img src="assets/img/club-group.jpg" alt="The Electronics and Robotics Club group photo" loading="lazy"><figcaption><h4>The club</h4><p>The Electronics and Robotics Club, BITS Goa.</p></figcaption></figure>
+        <figure class="tile"><img src="assets/img/club-onboarding.jpg" alt="A packed lecture hall at the club's onboarding session" loading="lazy"><figcaption><h4>Onboarding juniors</h4><p>A full lecture hall for our intro session, with robots on the front bench.</p></figcaption></figure>
+        <figure class="tile"><img src="assets/img/club-chief.jpg" alt="Back of the club jacket that reads Chief" loading="lazy" style="object-position:50% 92%"><figcaption><h4>Chief</h4><p>Ran the club's projects, events and new-member onboarding for a year.</p></figcaption></figure>
       </div>
     </div>
     <p class="caption" style="margin-top:2rem">Club project photos from <a href="https://ercbpgc.in">ercbpgc.in</a>.</p>
   </div>
 </section>
 
-<section class="section" id="experience" aria-labelledby="exp-title">
+<section class="section alt" id="experience" aria-labelledby="exp-title">
   <div class="wrap">
     <div class="section-intro">
       <h2 id="exp-title">Experience</h2>
@@ -444,8 +598,8 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
 <section class="section" id="events" aria-labelledby="events-title">
   <div class="wrap">
     <div class="section-intro">
-      <h2 id="events-title">On the show floor</h2>
-      <p class="lead">I go where robots are built and sold, to see what the rest of the industry is shipping and to meet the people making it.</p>
+      <h2 id="events-title">Out in the field</h2>
+      <p class="lead">Conferences, trade fairs and the people behind the tools I use.</p>
     </div>
     <div class="events">
       <figure class="event">
@@ -464,6 +618,14 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
           <p>One of the world's largest industrial fairs: humanoids, industrial robot arms, CNC machine tools and the supply chain behind them, all under one roof.</p>
         </figcaption>
       </figure>
+      <figure class="event">
+        <img src="assets/img/event-arduino.jpg" alt="Me with David Cuartielles, co-founder of Arduino" loading="lazy" style="object-position:50% 25%">
+        <figcaption>
+          <h3>Meeting Arduino's co-founder</h3>
+          <span class="where">January 2024</span>
+          <p>With David Cuartielles, one of the people behind the board I learned to build on in school.</p>
+        </figcaption>
+      </figure>
     </div>
     <div class="watch">
       <div>
@@ -476,7 +638,7 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
   </div>
 </section>
 
-<section class="section" id="builds" aria-labelledby="builds-title">
+<section class="section alt" id="builds" aria-labelledby="builds-title">
   <div class="wrap">
     <div class="section-intro">
       <h2 id="builds-title">Other builds</h2>
@@ -498,6 +660,10 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
       <article class="build">
         <div class="thumb blank" aria-hidden="true">BLDC</div>
         <div><h3>Mosquito laser turret <span class="status">In progress</span></h3><p>A turret that finds mosquitoes and aims a laser at them, using closed-loop BLDC motors with field-oriented control and optical encoders.</p></div>
+      </article>
+      <article class="build">
+        <div class="thumb"><img src="assets/img/milled-pcb.jpg" alt="A single-sided copper PCB cut on a milling machine" loading="lazy"></div>
+        <div><h3>Hand-milled PCBs</h3><p>Single-sided boards cut on a CNC milling machine in the lab, so a new circuit can be tested the same day instead of waiting a week for a fab house.</p></div>
       </article>
       <article class="build">
         <div class="thumb blank" aria-hidden="true">IoT</div>
@@ -538,7 +704,7 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
   </div>
 </section>
 
-<section class="section" id="skills" aria-labelledby="skills-title">
+<section class="section alt" id="skills" aria-labelledby="skills-title">
   <div class="wrap">
     <h2 id="skills-title">Tools I work with</h2>
     <div class="skills">
@@ -564,5 +730,15 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
 </section>
 </main>
 <footer><div class="wrap">© 2026 Parth Shah</div></footer>
+<script>
+(function(){
+  var vids=document.querySelectorAll('.clip video, video.auto');
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still||!('IntersectionObserver' in window)){vids.forEach(function(v){v.controls=true;v.preload='metadata';});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+    if(e.isIntersecting){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});}else{v.pause();}});},{threshold:.35});
+  vids.forEach(function(v){io.observe(v);});
+})();
+</script>
 </body>
 </html>
