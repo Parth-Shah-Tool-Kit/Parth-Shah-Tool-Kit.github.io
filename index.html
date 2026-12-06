@@ -174,6 +174,18 @@ p{margin:0 0 1em;max-width:66ch}
 .timeline ul li{margin-bottom:.3rem}
 @media (max-width:900px){.timeline>li{grid-template-columns:1fr;gap:.4rem}.timeline img{max-width:360px}}
 
+/* events and video embeds */
+.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,3vw,2.5rem)}
+.event{margin:0}
+.event img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sheet);border:1px solid var(--rule)}
+.event figcaption{padding-top:.8rem}
+.event figcaption .where{display:block;color:var(--graphite);font-size:.95rem;margin-bottom:.35rem}
+.event figcaption p{font-size:.96rem;color:var(--graphite);margin:0}
+.watch{margin-top:clamp(2.5rem,5vw,3.5rem);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.watch .frame{max-width:520px;width:100%;border:1px solid var(--rule);background:#fff}
+.watch iframe{display:block;width:100%;height:640px;border:0}
+@media (max-width:860px){.events,.watch{grid-template-columns:1fr}.watch iframe{height:560px}}
+
 /* builds */
 .builds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.5rem,4vw,3rem)}
 .build{display:grid;grid-template-columns:150px 1fr;gap:1.1rem;padding:1.4rem 0;border-top:1px solid var(--rule)}
@@ -230,6 +242,7 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
       <li><a href="#vulcan">Vulcan</a></li>
       <li><a href="#club">Robotics club</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#events">Events</a></li>
       <li><a href="#builds">Other builds</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -246,7 +259,7 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
         <dl class="facts">
           <div><dt>Now</dt><dd>Founder, Vendit</dd></div>
           <div><dt>Based in</dt><dd>Mumbai, India</dd></div>
-          <div><dt>Studying</dt><dd>B.E. Computer Science, BITS Pilani Goa</dd></div>
+          <div><dt>Education</dt><dd>B.E. Computer Science, BITS Pilani Goa, 2026</dd></div>
         </dl>
       </div>
       <figure class="portrait" style="margin:0">
@@ -267,7 +280,7 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
           <tr><td class="qty">1</td><td class="part">Humanoid robot head</td><td class="note">Vulcan. Started it and led it for two years at BITS Goa.</td></tr>
           <tr><td class="qty">15</td><td class="part">Club robots started, revived or co-built</td><td class="note">Electronics and Robotics Club, BITS Goa. Chief, 2024–25.</td></tr>
           <tr><td class="qty">3</td><td class="part">Industry and research roles</td><td class="note">Peppermint Robotics, PNT Robotics, SenseLab.</td></tr>
-          <tr><td class="qty">17</td><td class="part">Build videos on YouTube</td><td class="note">TOOL KIT channel, 50,000+ views, started in school.</td></tr>
+          <tr><td class="qty">32</td><td class="part">Videos on YouTube</td><td class="note">TOOL KIT channel, 70,000+ views, started in school.</td></tr>
           <tr><td class="qty">6th</td><td class="part">Grade I started building robots in</td><td class="note">Still going.</td></tr>
         </tbody>
       </table>
@@ -321,6 +334,14 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
         <div><dt>Stack</dt><dd>Python, OpenCV, dlib, Keras, ROS, Jetson Orin, ESP32 and Arduino servo control.</dd></div>
         <div><dt>Code</dt><dd><a href="https://github.com/ERC-BPGC/project-vulcan">github.com/ERC-BPGC/project-vulcan</a></dd></div>
       </dl>
+    </div>
+    <div class="watch">
+      <div>
+        <h3>Watch Vulcan run</h3>
+        <p class="muted">Vulcan tracking a face, holding eye contact and talking back, all in real time.</p>
+        <p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7301525447018786816/">Open the video on LinkedIn</a></p>
+      </div>
+      <div class="frame"><iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7301525447018786816" title="Video of Vulcan, the humanoid robot head, on LinkedIn" loading="lazy" allowfullscreen></iframe></div>
     </div>
   </div>
 </section>
@@ -420,6 +441,41 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
   </div>
 </section>
 
+<section class="section" id="events" aria-labelledby="events-title">
+  <div class="wrap">
+    <div class="section-intro">
+      <h2 id="events-title">On the show floor</h2>
+      <p class="lead">I go where robots are built and sold, to see what the rest of the industry is shipping and to meet the people making it.</p>
+    </div>
+    <div class="events">
+      <figure class="event">
+        <img src="assets/img/event-roscon.jpg" alt="Me at the ROSCon India 2025 sign in Pune" loading="lazy">
+        <figcaption>
+          <h3>ROSCon India 2025</h3>
+          <span class="where">Pune, December 2025</span>
+          <p>India's conference for the Robot Operating System, at COEP Tech University: three days of ROS talks, workshops and robotics startup showcases.</p>
+        </figcaption>
+      </figure>
+      <figure class="event">
+        <img src="assets/img/event-ciif.jpg" alt="Me at the CIIF 2025 exhibition wall in Shanghai" loading="lazy">
+        <figcaption>
+          <h3>China International Industry Fair 2025</h3>
+          <span class="where">Shanghai, September 2025</span>
+          <p>One of the world's largest industrial fairs: humanoids, industrial robot arms, CNC machine tools and the supply chain behind them, all under one roof.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="watch">
+      <div>
+        <h3>From ROSCon</h3>
+        <p class="muted">What I saw and learned at ROSCon India.</p>
+        <p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7416065133321474048/">Open the post on LinkedIn</a></p>
+      </div>
+      <div class="frame"><iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7416065133321474048" title="LinkedIn post from ROSCon India 2025" loading="lazy" allowfullscreen></iframe></div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="builds" aria-labelledby="builds-title">
   <div class="wrap">
     <div class="section-intro">
@@ -428,8 +484,8 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
     </div>
     <div class="builds">
       <article class="build">
-        <div class="thumb"><img src="assets/img/diwali-card.jpg" alt="Front and back renders of the light-up Diwali PCB card" loading="lazy"></div>
-        <div><h3>Light-up Diwali card</h3><p>A 90 × 55 mm greeting card that is itself a circuit board. Robot artwork in silkscreen, with reverse-mount LEDs shining through the board for the eyes and a garland, and every part on one side for cheap assembly. Made for Team Peppermint.</p></div>
+        <div class="thumb"><img src="assets/img/diwali-card.jpg" alt="Front and back of the glowing PCB Diwali card" loading="lazy"></div>
+        <div><h3>Glowing PCB Diwali card</h3><p>A Diwali greeting that is itself a 90 × 55 mm circuit board. Robot art in silkscreen, reverse-mount LEDs that glow through the board as eyes and a garland of lights, and every part on one side for low-cost assembly. Designed for the Peppermint Robotics team.</p></div>
       </article>
       <article class="build">
         <div class="thumb"><img src="assets/img/led-lash-panel.jpg" alt="Assembly panel of LED lash flex strips" loading="lazy"></div>
@@ -442,10 +498,6 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
       <article class="build">
         <div class="thumb blank" aria-hidden="true">BLDC</div>
         <div><h3>Mosquito laser turret <span class="status">In progress</span></h3><p>A turret that finds mosquitoes and aims a laser at them, using closed-loop BLDC motors with field-oriented control and optical encoders.</p></div>
-      </article>
-      <article class="build">
-        <div class="thumb contain"><img src="assets/img/sw-bracket.jpg" alt="NEMA 17 motor bracket generated by the SolidWorks script" loading="lazy"></div>
-        <div><h3>SolidWorks automation</h3><p>Python that drives SolidWorks to build fully defined, parametric parts from a short plain-language spec, so routine brackets and plates take minutes.</p></div>
       </article>
       <article class="build">
         <div class="thumb blank" aria-hidden="true">IoT</div>
@@ -469,17 +521,17 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
     <div>
       <div class="channel">
         <img src="assets/img/toolkit-logo.jpg" alt="TOOL KIT channel logo">
-        <div><h3 style="margin:0">TOOL KIT on YouTube</h3><span class="muted small">17 videos, 633 subscribers, 50,000+ views</span></div>
+        <div><h3 style="margin:0">TOOL KIT on YouTube</h3><span class="muted small">32 videos, 633 subscribers, 70,000+ views</span></div>
       </div>
       <p>Robotics, electronics and Python projects, explained from scratch. The most watched:</p>
       <ul class="videos">
-        <li><span>A 100 W HD projector made at home, with an 80-inch picture</span><span>32K views</span></li>
-        <li><span>Augmented reality with Python and OpenCV</span><span>13K views</span></li>
-        <li><span>A "Hey Jarvis" voice assistant in Python</span><span>5.4K views</span></li>
+        <li><span>A 100 W HD projector made at home, with an 80-inch picture</span><span>32.5K views</span></li>
+        <li><span>Augmented reality with Python and OpenCV</span><span>13.7K views</span></li>
+        <li><span>A virtual cricket game, played with a real bat, Arduino and Python</span><span>6.5K views</span></li>
+        <li><span>A "Hey Jarvis" voice assistant in Python</span><span>5.5K views</span></li>
         <li><span>An AI bot that plays Piano Tiles</span><span>1.9K views</span></li>
         <li><span>Controlling Spotify with hand gestures</span><span>632 views</span></li>
         <li><span>A contactless doorbell</span><span>614 views</span></li>
-        <li><span>A DIY Tesla coil</span><span>488 views</span></li>
       </ul>
       <p style="margin-top:1.25rem"><a href="https://www.youtube.com/@TOOLKIT_Parth">Watch the channel</a></p>
     </div>
@@ -503,7 +555,7 @@ footer{background:var(--ink);color:#7F8CA0;font-size:.85rem;padding:0 0 2.5rem}
     <h2 id="contact-title">Let's build something.</h2>
     <p class="lead">I'm happy to talk robots, Vendit, or anything hardware.</p>
     <div class="links">
-      <a href="mailto:toolkit.parth@gmail.com"><b>Email</b><span>toolkit.parth@gmail.com</span></a>
+      <a href="mailto:parth1.cns@gmail.com"><b>Email</b><span>parth1.cns@gmail.com</span></a>
       <a href="https://www.linkedin.com/in/parth-shah-b014771b0/"><b>LinkedIn</b><span>parth-shah-b014771b0</span></a>
       <a href="https://www.youtube.com/@TOOLKIT_Parth"><b>YouTube</b><span>@TOOLKIT_Parth</span></a>
       <a href="https://github.com/Parth-Shah-Tool-Kit"><b>GitHub</b><span>Parth-Shah-Tool-Kit</span></a>
