@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Other builds | Parth Shah</title>
+<meta name="description" content="Smaller products and experiments by Parth Shah, mostly designed down to the PCB.">
+<meta property="og:title" content="Other builds | Parth Shah">
+<meta property="og:description" content="Smaller products and experiments by Parth Shah, mostly designed down to the PCB.">
+<meta property="og:image" content="assets/img/vulcan-head.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Rethink+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="index.html">Parth Shah<span>.</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li class="has-drop"><button aria-expanded="false" aria-haspopup="true">Work</button>
+        <ul class="drop">
+          <li><a href="vendit.html"><b>Vendit</b><span>Chai-brewing robot startup</span></a></li>
+          <li><a href="vulcan.html"><b>Vulcan</b><span>Humanoid head that talks back</span></a></li>
+          <li><a href="isro-rover.html"><b>ISRO rover</b><span>Autonomous rover, IRoC-U 2024</span></a></li>
+          <li><a href="robotics-club.html"><b>Robotics club</b><span>Club robots, most of them on video</span></a></li>
+          <li><a href="builds.html" aria-current="page"><b>Other builds</b><span>PCBs, CNC and side projects</span></a></li>
+        </ul>
+      </li>
+      <li class="desk-only"><a href="vendit.html">Vendit</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a class="cta" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+<section class="section page-top alt" id="builds" aria-labelledby="builds-title">
+  <div class="wrap">
+    <a class="crumb" href="index.html#work">Work</a>
+    <div class="section-intro">
+      <h1 class="page-title" id="builds-title">Other builds</h1>
+      <p class="lead">Smaller products and experiments, mostly designed down to the PCB and the bill of materials.</p>
+    </div>
+    <div class="builds">
+      <article class="build">
+        <div class="thumb"><img src="assets/img/diwali-card.jpg" alt="Front and back of the glowing PCB Diwali card" loading="lazy"></div>
+        <div><h3>Glowing PCB Diwali card</h3><p>A Diwali greeting that is itself a 90 × 55 mm circuit board. Robot art in silkscreen, reverse-mount LEDs that glow through the board as eyes and a garland of lights, and every part on one side for low-cost assembly. Designed for the Peppermint Robotics team.</p></div>
+      </article>
+      <article class="build">
+        <div class="thumb"><img src="assets/img/led-lash-panel.jpg" alt="Assembly panel of LED lash flex strips" loading="lazy"></div>
+        <div><h3>LED lashes and moustache</h3><p>Motion-reactive LEDs on 0.11 mm flex strips, driven by a 25 × 19 mm controller with an accelerometer and a RISC-V MCU, running off a coin cell. Panelised for assembly and costed from 100 to 5,000 units.</p></div>
+      </article>
+      <article class="build">
+        <div class="thumb toolpath"><svg viewBox="-62 -62 124 124" role="img" aria-label="Star test toolpath from the CNC's first air run"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#C5CED8" stroke-width=".4"/></pattern></defs><rect x="-62" y="-62" width="124" height="124" fill="url(#g)"/><polyline points="0,-50 -29.389,40.451 47.553,-15.451 -47.553,-15.451 29.389,40.451 0,-50" fill="none" stroke="#14213A" stroke-width="1.6" stroke-linejoin="round"/><circle cx="0" cy="-50" r="3" fill="#FF5B1F"/></svg></div>
+        <div><h3>Desktop CNC <span class="status">In progress</span></h3><p>A 3-axis desktop CNC on an ESP32 running FluidNC with TB6600 drivers, built with my uncle. Pictured: the toolpath from its first air run. Next step is cutting aluminium.</p></div>
+      </article>
+      <article class="build">
+        <div class="thumb blank" aria-hidden="true">BLDC</div>
+        <div><h3>Mosquito laser turret <span class="status">In progress</span></h3><p>A turret that finds mosquitoes and aims a laser at them, using closed-loop BLDC motors with field-oriented control and optical encoders.</p></div>
+      </article>
+      <article class="build">
+        <div class="thumb"><img src="assets/img/milled-pcb.jpg" alt="A single-sided copper PCB cut on a milling machine" loading="lazy"></div>
+        <div><h3>Hand-milled PCBs</h3><p>Single-sided boards cut on a CNC milling machine in the lab, so a new circuit can be tested the same day instead of waiting a week for a fab house.</p></div>
+      </article>
+      <article class="build">
+        <div class="thumb blank" aria-hidden="true">IoT</div>
+        <div><h3>Smart parking monitor</h3><p>ESP32 sensor nodes report each bay to a coordinator, and a Raspberry Pi host serves a live status page and logs to Google Sheets.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title">Let's build something.</h2>
+    <p class="lead">I'm happy to talk robots, Vendit, or anything hardware.</p>
+    <div class="links">
+      <a href="mailto:parth1.cns@gmail.com"><b>Email</b><span>parth1.cns@gmail.com</span></a>
+      <a href="https://www.linkedin.com/in/parth-shah-b014771b0/"><b>LinkedIn</b><span>parth-shah-b014771b0</span></a>
+      <a href="https://www.youtube.com/@TOOLKIT_Parth"><b>YouTube</b><span>@TOOLKIT_Parth</span></a>
+      <a href="https://github.com/Parth-Shah-Tool-Kit"><b>GitHub</b><span>Parth-Shah-Tool-Kit</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Parth Shah</div></footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

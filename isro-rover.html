@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISRO Robotics Challenge rover | Parth Shah</title>
+<meta name="description" content="A fully autonomous rover built from scratch in five months for the ISRO Robotics Challenge 2024. Semi-finalist, top 20.">
+<meta property="og:title" content="ISRO Robotics Challenge rover | Parth Shah">
+<meta property="og:description" content="A fully autonomous rover built from scratch in five months for the ISRO Robotics Challenge 2024. Semi-finalist, top 20.">
+<meta property="og:image" content="assets/img/vulcan-head.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Rethink+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="index.html">Parth Shah<span>.</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li class="has-drop"><button aria-expanded="false" aria-haspopup="true">Work</button>
+        <ul class="drop">
+          <li><a href="vendit.html"><b>Vendit</b><span>Chai-brewing robot startup</span></a></li>
+          <li><a href="vulcan.html"><b>Vulcan</b><span>Humanoid head that talks back</span></a></li>
+          <li><a href="isro-rover.html" aria-current="page"><b>ISRO rover</b><span>Autonomous rover, IRoC-U 2024</span></a></li>
+          <li><a href="robotics-club.html"><b>Robotics club</b><span>Club robots, most of them on video</span></a></li>
+          <li><a href="builds.html"><b>Other builds</b><span>PCBs, CNC and side projects</span></a></li>
+        </ul>
+      </li>
+      <li class="desk-only"><a href="vendit.html">Vendit</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a class="cta" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+<section class="section page-top alt" id="iroc" aria-labelledby="iroc-title">
+  <div class="wrap">
+    <a class="crumb" href="index.html#work">Work</a>
+    <div class="section-intro">
+      <div>
+        <span class="role">Team lead, Team Moonshot. ISRO Robotics Challenge 2024.</span>
+        <h1 class="page-title" id="iroc-title">A rover for the ISRO Robotics Challenge, from scratch to self-driving in five months</h1>
+      </div>
+      <p class="lead">ISRO invited student teams to build a space rover for IRoC-U 2024. Starting in January, I led our team from a blank sheet to a rover that mapped its surroundings, found a payload, picked it up with its own arm and delivered it, fully on its own. Chassis, electronics and software were all built by us.</p>
+    </div>
+    <div class="iroc-grid">
+      <div class="iroc-photos">
+        <img class="big" src="assets/img/iroc-team.jpg" alt="Team Moonshot with our rover" loading="lazy">
+        <img class="side" src="assets/img/iroc-team-2.jpg" alt="The team presenting the rover" loading="lazy">
+        <img class="tall" src="assets/img/iroc-rover.jpg" alt="Close-up of the six-wheeled rover at night" loading="lazy">
+      </div>
+      <div>
+        <dl class="stats">
+          <div><dt>5</dt><dd>months from first sketch to a fully autonomous rover</dd></div>
+          <div><dt>Top 20</dt><dd>teams in the challenge. We reached the semi-finals</dd></div>
+        </dl>
+        <dl class="spec" style="margin-top:0">
+          <div><dt>My role</dt><dd>Team lead. I planned the build, split the work across mechanical, electronics and software, and kept a five-month schedule on track.</dd></div>
+          <div><dt>Mechanics</dt><dd>Six-wheel drive on an aluminium T-slot frame with suspension and electronic differential steering, rolling on our own 3D-printed wheels: a PLA core with a soft TPU tread. Two 3S LiPo packs give about two hours of runtime.</dd></div>
+          <div><dt>Autonomy</dt><dd>A Jetson AGX Orin running ROS Noetic. RealSense depth and tracking cameras feed RTAB-Map SLAM, move_base plans around obstacles and craters, and frontier-based exploration lets it map unknown ground with no one driving.</dd></div>
+          <div><dt>Robotic arm</dt><dd>A two-link arm with a rotating gripper. OpenCV spots the payload and the drop zone, inverse kinematics works out the joint angles, and a PI loop on magnetic encoders holds them. It picks the payload up, stows it, drives on and drops it in the container.</dd></div>
+          <div><dt>Challenge</dt><dd>IRoC-U 2024, run by ISRO's U R Rao Satellite Centre, with the tagline "Let's build a space robot".</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title">Let's build something.</h2>
+    <p class="lead">I'm happy to talk robots, Vendit, or anything hardware.</p>
+    <div class="links">
+      <a href="mailto:parth1.cns@gmail.com"><b>Email</b><span>parth1.cns@gmail.com</span></a>
+      <a href="https://www.linkedin.com/in/parth-shah-b014771b0/"><b>LinkedIn</b><span>parth-shah-b014771b0</span></a>
+      <a href="https://www.youtube.com/@TOOLKIT_Parth"><b>YouTube</b><span>@TOOLKIT_Parth</span></a>
+      <a href="https://github.com/Parth-Shah-Tool-Kit"><b>GitHub</b><span>Parth-Shah-Tool-Kit</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Parth Shah</div></footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

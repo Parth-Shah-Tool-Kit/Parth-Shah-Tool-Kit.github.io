@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vulcan, a humanoid head | Parth Shah</title>
+<meta name="description" content="Vulcan is a humanoid robot head that holds eye contact, recognises people and talks back.">
+<meta property="og:title" content="Vulcan, a humanoid head | Parth Shah">
+<meta property="og:description" content="Vulcan is a humanoid robot head that holds eye contact, recognises people and talks back.">
+<meta property="og:image" content="assets/img/vulcan-head.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Rethink+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="index.html">Parth Shah<span>.</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li class="has-drop"><button aria-expanded="false" aria-haspopup="true">Work</button>
+        <ul class="drop">
+          <li><a href="vendit.html"><b>Vendit</b><span>Chai-brewing robot startup</span></a></li>
+          <li><a href="vulcan.html" aria-current="page"><b>Vulcan</b><span>Humanoid head that talks back</span></a></li>
+          <li><a href="isro-rover.html"><b>ISRO rover</b><span>Autonomous rover, IRoC-U 2024</span></a></li>
+          <li><a href="robotics-club.html"><b>Robotics club</b><span>Club robots, most of them on video</span></a></li>
+          <li><a href="builds.html"><b>Other builds</b><span>PCBs, CNC and side projects</span></a></li>
+        </ul>
+      </li>
+      <li class="desk-only"><a href="vendit.html">Vendit</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a class="cta" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+<section class="section page-top" id="vulcan" aria-labelledby="vulcan-title">
+  <div class="wrap">
+    <a class="crumb" href="index.html#work">Work</a>
+    <div class="section-intro">
+      <div>
+        <span class="role">Project lead, Electronics and Robotics Club. May 2023 to Apr 2025.</span>
+        <h1 class="page-title" id="vulcan-title">Vulcan, a humanoid head that talks back</h1>
+      </div>
+      <p class="lead">A robot face that holds eye contact, recognises people it has met, reads their expression and replies out loud, with its eyes, brows and mouth moving as it speaks. I started it as a new club project and co-led it with Ritwik Sharma.</p>
+    </div>
+    <div class="vulcan-grid">
+      <div>
+        <div class="vulcan-hero"><img src="assets/img/vulcan-head.jpg" alt="Vulcan, a 3D-printed humanoid robot head with camera eyes, on the lab bench"></div>
+        <div class="vulcan-strip">
+          <img src="assets/img/vulcan-team.jpg" alt="The Vulcan team in the ERC lab">
+          <img src="assets/img/vulcan-lab.jpg" alt="Team members writing Vulcan's software">
+        </div>
+        <p class="caption">Vulcan on the bench, and the team that built it in the ERC lab.</p>
+      </div>
+      <dl class="spec">
+        <div><dt>Mechanics</dt><dd>Two camera eyes, each moving on two axes, with eyelids and eyebrows. A mouth that moves with speech and a two-axis neck. The whole head is 3D printed and went through nine iterations.</dd></div>
+        <div><dt>Perception</dt><dd>Face detection and recognition with a memory of past conversations, gaze estimation, hand-wave detection and a CNN that reads facial expressions.</dd></div>
+        <div><dt>Conversation</dt><dd>Speech-to-text, an LLM that answers with retrieval over club knowledge, and text-to-speech, with servo motion choreographed to the reply.</dd></div>
+        <div><dt>Stack</dt><dd>Python, OpenCV, dlib, Keras, ROS, Jetson Orin, ESP32 and Arduino servo control.</dd></div>
+        <div><dt>Code</dt><dd><a href="https://github.com/ERC-BPGC/project-vulcan">github.com/ERC-BPGC/project-vulcan</a></dd></div>
+      </dl>
+    </div>
+    <div class="watch">
+      <div>
+        <h3>Watch Vulcan run</h3>
+        <p class="muted">Vulcan blinking, moving its eyes and mouth, and the team that built it.</p>
+        <p class="credit">Video credit: <a href="https://www.linkedin.com/feed/update/urn:li:activity:7301525447018786816/">BITS Pilani, K K Birla Goa Campus</a>.</p>
+      </div>
+      <div class="frame vid"><video class="auto" src="assets/video/vulcan.mp4" poster="assets/img/vulcan-poster.jpg" muted loop playsinline preload="none" aria-label="BITS Pilani video about Vulcan, the humanoid robot head"></video></div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title">Let's build something.</h2>
+    <p class="lead">I'm happy to talk robots, Vendit, or anything hardware.</p>
+    <div class="links">
+      <a href="mailto:parth1.cns@gmail.com"><b>Email</b><span>parth1.cns@gmail.com</span></a>
+      <a href="https://www.linkedin.com/in/parth-shah-b014771b0/"><b>LinkedIn</b><span>parth-shah-b014771b0</span></a>
+      <a href="https://www.youtube.com/@TOOLKIT_Parth"><b>YouTube</b><span>@TOOLKIT_Parth</span></a>
+      <a href="https://github.com/Parth-Shah-Tool-Kit"><b>GitHub</b><span>Parth-Shah-Tool-Kit</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Parth Shah</div></footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
