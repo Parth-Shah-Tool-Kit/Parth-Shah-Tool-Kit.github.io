@@ -7,18 +7,18 @@ Save a portrait as `assets/img/me.jpg` (about 4:5, e.g. 800 × 1000 px).
 Until it exists, the page shows a "PS" placeholder on desktop and hides it on mobile.
 
 ## Put it on GitHub Pages (free)
-1. On GitHub, create a new public repository named exactly `Parth-Shah-Tool-Kit.github.io`.
+1. On GitHub, create a new public repository named exactly `parth-shah-in.github.io`.
 2. From this folder (skip `_working`, it's just scratch files):
    ```
    git init
    git add index.html README.md assets
    git commit -m "Portfolio"
    git branch -M main
-   git remote add origin https://github.com/Parth-Shah-Tool-Kit/Parth-Shah-Tool-Kit.github.io.git
+   git remote add origin https://github.com/parth-shah-in/parth-shah-in.github.io.git
    git push -u origin main
    ```
 3. In the repo: Settings > Pages > Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
-4. After a minute it's live at https://parth-shah-tool-kit.github.io
+4. After a minute it's live at https://parth-shah-in.github.io
 
 Want a custom domain later (e.g. parthshah.in)? Add it under Settings > Pages > Custom domain.
 
